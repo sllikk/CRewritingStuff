@@ -187,23 +187,25 @@ template <typename T> bool DynamicArray<T>::isEmpty() {
 
 class String {
 
+public:
     char* ptr = nullptr;
     size_t size = 0;
+public:
+    explicit String(const char* str);
+    String() = default;
+    //String(const String& src);
 
-    String(const char* str) {
-        size = strlen(str);
-        ptr = new char[size];
-        
-        if (strcpy(ptr, str) == 0) {
-            throw std::runtime_error("copy err");
-        }
-    }
 
-    String() {
+    ~String() {
         delete[] ptr;
     }
 
+private:
+
+    friend std::ostream& operator<<(std::ostream& os, const String& src);
+
 };
+
 
 
 
