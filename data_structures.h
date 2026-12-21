@@ -50,6 +50,14 @@ public:
       return m_ptr[value];
   }
 
+  DynamicArray(const DynamicArray& oth) {
+
+  }
+
+  DynamicArray(const DynamicArray&& oth) noexcept {
+
+  }
+
   DynamicArray& operator=(const DynamicArray& other) {
 
     return *this;
