@@ -194,7 +194,7 @@ class String {
         size = strlen(str);
         ptr = new char[size];
         
-        if (strcpy_s(ptr, size, str) == 0) {
+        if (strcpy(ptr, str) == 0) {
             throw std::runtime_error("copy err");
         }
     }
